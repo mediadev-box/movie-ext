@@ -55,6 +55,10 @@ EXCLUDE_PATH_PREFIXES = (
 )
 EXCLUDE_FILES = {
     ".DS_Store", "FORUM_POST.md", "FORUM_POST_CHANGELOG.md", "RELEASING.md",
+    # 仓库根的 moo.json 是「应用源索引」（Moo / 客户端按仓库地址读取），
+    # 里面记着本包的 download_url/sha256；打进包里必然自相矛盾（包哈希会随它变化），
+    # 因此不随包发布。
+    "moo.json",
     "proxy/no_android_router.py",
     "proxy/local.json", "proxy/hongguo_local.json",
     # 内核运行时生成的密钥/口令（本地跑 selftest 或内核时就会写出来）：

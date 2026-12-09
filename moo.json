@@ -167,14 +167,26 @@
               "size_mb": 24.85
             }
           }
+        },
+        "1.4.148": {
+          "updated_at": "2026-12-09T14:59:05Z",
+          "changelog": "## v1.4.148\n\n- 移除打赏体系：删除 DONATE.md、收款码图片、管理页「支持项目」卡片与二维码接口\n- 关闭 ADULT 特性：proxy/features.py 中 ADULT=False，管理页 FEAT_ADULT=false\n- 文档与更新源收口：CHANGELOG 仅保留当前版本，moo.json 归档历史说明并指向本仓库，README 补充「项目来源」与免责声明\n- 维护者信息改为本仓库（manifest 的 maintainer / distributor / maintainer_url）",
+          "packages": {
+            "all": {
+              "download_url": "https://github.com/mediadev-box/movie-ext/releases/download/v1.4.148/movie-ext-1.4.148.fpk",
+              "sha256": "9392ff2c7b670f9785383f13930ca7e9326f52d14c9dd5b0c41931e9b9cb303c",
+              "size": 24405136,
+              "size_mb": 23.27
+            }
+          }
         }
       },
-      "version": "1.4.0",
-      "download_url": "https://github.com/yujian0815/fnmedia-ext/releases/download/v1.4.0/fnmedia-ext-1.4.0.fpk",
-      "sha256": "3bff3a5aa4920513b91acf8a53a5168abf6cb921904e8ad3ebfd672adb4c394c",
-      "size": 24.85,
-      "updated_at": "2026-11-21T03:19:13Z",
-      "changelog": "## 插件接管开关\n\n- 管理页概览新增「插件接管」开关。二次确认后真正停止并禁用扩展服务，自动恢复飞牛官方影视 socket，不再只是隐藏扩展内容。\n- 关闭后管理页随之退出，可在飞牛应用中心重新启动插件；启动时同时恢复开机启用。\n- 状态接口如实反映接管状态，调度失败会返回错误，不会误报关闭成功。\n\n## 关于页与内容过滤\n\n- 支付宝 / 微信赞赏码移动到关于页顶部，保留项目介绍、版本更新、TMDB 配置与免责声明。\n- 修复部分源站「伦理片」等分类被误归入普通电影库的问题。\n- 海量媒体库增加来源、路由分类、条目类型三层过滤；普通搜索、榜单绑定与热门聚合同步补齐条目级防线。\n- 常规电影、剧集、动漫、综艺分类及播放、选线、竞速策略不变；已明确授权的独立媒体库行为不变，硬红线始终生效。\n\n## 发布与验证\n\n- 后续 Beta 版本及时发布，Release 说明统一为不含更新条目的预发布提示；正式版继续使用审查后的完整说明并更新 Moo。\n- 全量 666 项测试、v0.2.42 播放基线、公开构建安检、管理页 JavaScript 与 Python/Shell 语法检查通过。",
+      "version": "1.4.148",
+      "download_url": "https://github.com/mediadev-box/movie-ext/releases/download/v1.4.148/movie-ext-1.4.148.fpk",
+      "sha256": "9392ff2c7b670f9785383f13930ca7e9326f52d14c9dd5b0c41931e9b9cb303c",
+      "size": 23.27,
+      "updated_at": "2026-12-09T14:59:05Z",
+      "changelog": "## v1.4.148\n\n- 移除打赏体系：删除 DONATE.md、收款码图片、管理页「支持项目」卡片与二维码接口\n- 关闭 ADULT 特性：proxy/features.py 中 ADULT=False，管理页 FEAT_ADULT=false\n- 文档与更新源收口：CHANGELOG 仅保留当前版本，moo.json 归档历史说明并指向本仓库，README 补充「项目来源」与免责声明\n- 维护者信息改为本仓库（manifest 的 maintainer / distributor / maintainer_url）",
       "readme_url": "README.md"
     }
   }
