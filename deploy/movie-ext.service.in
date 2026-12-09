@@ -1,0 +1,30 @@
+[Unit]
+Description=movie-ext 影视扩展（trim_media.sock 可逆接管）
+After=network.target
+After=trim-media.service
+# 崩溃由 [Service] 的 Restart 无限兜底：清空启动频率限制，避免触发 start-limit-hit
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=@ROOT@/proxy
+# 开机时数据卷/venv 可能尚未挂载：最多等 120s，避免 203/EXEC。
+ExecStartPre=/bin/sh -c 'for i in $(seq 1 60); do [ -x @ROOT@/.venv/bin/python ] && exit 0; sleep 2; done; exit 1'
+ExecStart=@ROOT@/.venv/bin/python supervise.py
+KillMode=mixed
+TimeoutStopSec=25
+# uvicorn 段错误（rc=-11）等异常退出时 supervise.py 返回非 0，由 systemd 自动拉起；
+# 正常 stop（SIGTERM，返回 0）不触发重启。
+Restart=on-failure
+RestartSec=10
+UMask=0022
+Environment=PYTHONUNBUFFERED=1
+# 段错误时打印 Python 调用栈，便于定位崩溃点
+Environment=PYTHONFAULTHANDLER=1
+# 开机等待官方 trim-media 就绪的上限（秒），替代原先"一次校验失败即退出"
+Environment=FNMEDIA_OFFICIAL_WAIT=180
+Environment=FNMEDIA_UPSTREAM_SOCK=/var/run/trim_media_upstream.sock
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,17 @@
+#!/bin/bash
+# 卸载：停服务、还原官方 socket；默认保留 state 与已转存 STRM。
+SELF_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"; . "${SELF_DIR}/_common"
+[ -n "${FNMEDIA_REPO_DIR}" ] && bash "${FNMEDIA_REPO_DIR}/deploy/uninstall.sh" >> "${FNMEDIA_LOG}" 2>&1 || {
+  systemctl stop movie-ext.service 2>/dev/null || true
+  systemctl disable movie-ext.service 2>/dev/null || true
+  rm -f /etc/systemd/system/movie-ext.service
+  systemctl daemon-reload 2>/dev/null || true
+}
+# 清理安装时自动下载的私有 Node 运行时（仅删带本插件标记的目录，
+# 绝不碰系统或应用中心自带的 Node）。
+_node_dir="${TRIM_PKGVAR:-/vol1/@appdata/movie-ext}/node"
+if [ -f "${_node_dir}/.fnmedia-node" ]; then
+  rm -rf "${_node_dir}" 2>/dev/null || true
+fi
+unset _node_dir
+exit 0

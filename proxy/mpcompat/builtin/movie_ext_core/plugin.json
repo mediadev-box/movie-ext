@@ -1,0 +1,43 @@
+{
+  "id": "movie_ext_core",
+  "name": "影视扩展核心能力桥",
+  "desc": "把 movie-ext 既有的在线资源检索能力以插件形态暴露给工作流，是其余插件与动作的基础。只读调用，不改变播放链路。",
+  "version": "0.1.0",
+  "author": "movie-ext",
+  "icon": "mdi-movie-open-outline",
+  "label": "内置",
+  "tier": "p0",
+  "tier_note": "P0 已实装，工作流可直接使用 fetchMedias 动作",
+  "default_enabled": true,
+  "has_page": false,
+  "config_prefix": "movie_ext_core",
+  "contract": "mpcompat/1",
+  "form": [
+    {
+      "id": "default_limit",
+      "title": "默认检索条数",
+      "type": "number",
+      "default": 20,
+      "tooltip": "工作流 fetchMedias 节点未显式指定数量时使用"
+    },
+    {
+      "id": "include_nsfw_source",
+      "title": "包含非官方源",
+      "type": "switch",
+      "default": false,
+      "tooltip": "开启后检索会带入用户在 movie-ext 里自行配置的自定义源"
+    }
+  ],
+  "actions": [
+    {
+      "action_id": "search_online",
+      "name": "检索在线资源",
+      "desc": "按关键字检索 movie-ext 已配置的全部资源源",
+      "params": [
+        { "id": "keyword", "title": "关键字", "type": "text", "required": true },
+        { "id": "limit", "title": "数量", "type": "number", "default": 20 }
+      ]
+    }
+  ],
+  "readme": "## 影视扩展核心能力桥\n\n本插件把 movie-ext 的在线资源检索封装成工作流可调用的动作。\n\n- 只读调用，不接管播放请求\n- 工作流节点 `fetchMedias` 即由本插件提供\n"
+}

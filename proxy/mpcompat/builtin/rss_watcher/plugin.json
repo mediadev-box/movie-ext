@@ -1,0 +1,44 @@
+{
+  "id": "rss_watcher",
+  "name": "RSS 订阅观察",
+  "desc": "定期抓取订阅源的新条目，交给工作流做后续过滤与通知。当前为占位插件，动作待 P1 接入。",
+  "version": "0.1.0",
+  "author": "movie-ext",
+  "icon": "mdi-rss",
+  "label": "内置",
+  "tier": "p1",
+  "tier_note": "P1 接入抓取与去重后可用",
+  "default_enabled": false,
+  "has_page": false,
+  "config_prefix": "rss_watcher",
+  "contract": "mpcompat/1",
+  "form": [
+    {
+      "id": "feeds",
+      "title": "订阅源",
+      "type": "textarea",
+      "default": "",
+      "placeholder": "每行一个 RSS 地址",
+      "tooltip": "仅支持标准 RSS/Atom，暂不支持需要登录的私有源"
+    },
+    {
+      "id": "interval_minutes",
+      "title": "抓取间隔（分钟）",
+      "type": "number",
+      "default": 60
+    }
+  ],
+  "actions": [
+    {
+      "action_id": "fetch_feeds",
+      "name": "抓取订阅条目",
+      "desc": "拉取全部订阅源的最新条目",
+      "tier": "p1",
+      "params": [
+        { "id": "feed", "title": "指定订阅源", "type": "text" },
+        { "id": "limit", "title": "条数", "type": "number", "default": 30 }
+      ]
+    }
+  ],
+  "readme": "## RSS 订阅观察\n\n占位插件。表单与动作定义已就绪，抓取实现排在 P1。\n"
+}

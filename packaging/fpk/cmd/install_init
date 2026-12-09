@@ -1,0 +1,36 @@
+#!/bin/bash
+# 落盘前硬前置检查。
+SELF_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"; . "${SELF_DIR}/_common"
+
+# —— 免责声明确认（由 wizard/install 收集为环境变量）——
+# 未明确同意一律中止安装。兼容向导 checkbox 序列化出的多种取值：
+#   ["agree"] / agree / true / 1 / yes / on
+agree_raw="${wizard_agree_terms:-}"
+agree_ok=0
+case "${agree_raw}" in
+  *agree*|*true*|1|yes|on) agree_ok=1 ;;
+esac
+# 去掉空白与括号后的兜底判断
+_norm="$(printf '%s' "${agree_raw}" | tr -d '[]"[:space:]' | tr 'A-Z' 'a-z')"
+[ "${_norm}" = "agree" ] && agree_ok=1
+if [ "${agree_ok}" -ne 1 ]; then
+  fnmedia_fail "请先阅读并勾选同意《免责声明》后再安装。本插件仅供学习交流，本身不内置任何影视资源。"
+fi
+
+[ -S /var/run/trim_media.sock ] || fnmedia_fail "未检测到官方\"飞牛影视\"：请先安装并启动飞牛影视"
+command -v python3 >/dev/null 2>&1 || fnmedia_fail "需要 python3"
+
+# 架构：插件不再内置 Node，改为安装时保障运行时，而自动安装只提供 linux-x64 包。
+_arch="$(uname -m 2>/dev/null || echo unknown)"
+case "${_arch}" in
+  x86_64|amd64) ;;
+  *) fnmedia_fail "本插件依赖 Node 运行时，仅提供 x86_64 版本；当前架构 ${_arch} 不受支持" ;;
+esac
+
+# Node 预检：已有 Node（系统 PATH / 应用中心 nodejs / 插件私有）直接复用，
+# 缺失也不在这里拦截——install_callback 会自动下载安装。
+if [ -f "${FNMEDIA_REPO_DIR}/deploy/ensure_node.sh" ]; then
+  bash "${FNMEDIA_REPO_DIR}/deploy/ensure_node.sh" --check >> "${FNMEDIA_LOG}" 2>&1 || \
+    echo "[movie-ext] 未检测到可用 Node（>=18），将在安装过程中自动安装" >> "${FNMEDIA_LOG}"
+fi
+exit 0

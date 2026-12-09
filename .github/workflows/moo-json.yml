@@ -1,0 +1,86 @@
+# 正式发布（非 prerelease 的 GitHub Release）后，按 Moo 应用源协议
+# （https://github.com/Blue-Mink/moo）从该 Release 资产更新仓库根的 moo.json，
+# 并提交回 main，供 Moo 应用源检测更新。本地发布脚本(publish-public.sh)也会做
+# 同样的事；本工作流是双保险（例如在网页上补发 Release 时）。
+name: Update moo.json
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "要同步的 Release tag（留空=最新 Release）"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: moo-json-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  update:
+    # 只处理正式版 Release；手动派发不受限
+    if: ${{ github.event_name != 'release' || github.event.release.prerelease == false }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Resolve tag
+        id: tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [[ -n "${{ github.inputs.tag }}" ]]; then
+            echo "tag=${{ github.inputs.tag }}" >> "$GITHUB_OUTPUT"
+          elif [[ "${{ github.event_name }}" == "release" ]]; then
+            echo "tag=${{ github.event.release.tag_name }}" >> "$GITHUB_OUTPUT"
+          else
+            # 手动派发未给 tag 时同步最新 Release，而不是误用 main 分支名。
+            latest="$(gh release list --limit 1 --json tagName --jq '.[0].tagName')"
+            test -n "$latest"
+            echo "tag=${latest}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Generate moo.json
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TAG="${{ steps.tag.outputs.tag }}"
+          VER="${TAG#v}"
+          # 统一正式版裸名资产（Moo 与新旧客户端自更新下载一致）
+          ASSET="fnmedia-ext-${VER}.fpk"
+          echo "同步 $TAG -> 资产 $ASSET"
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" \
+            --json assets --jq '.assets[].name' | grep -Fx "$ASSET"
+          python3 tools/gen-moo-json.py \
+            --repo "$GITHUB_REPOSITORY" --tag "$TAG" \
+            --asset "$ASSET" --out moo.json
+          python3 -c "import json;d=json.load(open('moo.json'));assert d['apps']['fnmedia-ext']['version']=='$VER';print('moo.json OK', d['apps']['fnmedia-ext']['version'])"
+
+      - name: Commit & push
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # 本地发布脚本也可能更新 moo；先 rebase 避免并发提交造成 non-fast-forward。
+          git pull --rebase --autostash origin main
+          git add moo.json
+          if git diff --cached --quiet; then
+            echo "moo.json 无变化，跳过提交"
+          else
+            git commit -m "chore: 更新 moo.json 至 ${{ steps.tag.outputs.tag }}"
+            git push origin HEAD:main
+          fi

@@ -1,0 +1,35 @@
+{
+  "id": "notify_local",
+  "name": "站内通知",
+  "desc": "工作流执行结果写入 movie-ext 的运行日志，供管理页查看。P0 可用，后续可扩展为 fnOS 系统通知。",
+  "version": "0.1.0",
+  "author": "movie-ext",
+  "icon": "mdi-bell-outline",
+  "label": "内置",
+  "tier": "p0",
+  "tier_note": "P0 已实装，对应工作流 sendMessage 动作的 local 渠道",
+  "default_enabled": true,
+  "has_page": false,
+  "config_prefix": "notify_local",
+  "contract": "mpcompat/1",
+  "form": [
+    {
+      "id": "max_records",
+      "title": "保留记录数",
+      "type": "number",
+      "default": 200,
+      "tooltip": "超出后按时间淘汰最早记录"
+    },
+    {
+      "id": "enabled_channels",
+      "title": "启用渠道",
+      "type": "select",
+      "default": "local",
+      "options": [
+        { "title": "站内日志", "value": "local" }
+      ]
+    }
+  ],
+  "actions": [],
+  "readme": "## 站内通知\n\n工作流 `sendMessage` 节点的 `local` 渠道由本插件承载。\n"
+}
