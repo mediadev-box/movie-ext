@@ -1,7 +1,7 @@
 {
   "schema_version": "moo",
   "source_info": {
-    "name": "movie-ext（影视扩展）官方源",
+    "name": "movie-ext 官方源",
     "author": "mediadev-box",
     "distributor": "mediadev-box",
     "homepage": "https://github.com/mediadev-box/movie-ext",
@@ -9,7 +9,7 @@
   },
   "apps": {
     "movie-ext": {
-      "display_name": "影视扩展",
+      "display_name": "飞牛影视在线扩展",
       "app_type": "fpk",
       "platform": "all",
       "install_type": "package",
@@ -17,7 +17,7 @@
       "categories": [
         "影音娱乐"
       ],
-      "desc": "影视扩展（飞牛影视第三方在线资源扩展）：零侵入可逆接管官方影视入口，聚合搜索、豆瓣热门榜单四库与资源站海量分类四库（电影/剧集/动漫/综艺），m3u8/mp4 代理播放、多线路切换、去广告、播放记录与智能续播，内置管理页。",
+      "desc": "飞牛影视第三方在线资源扩展：零侵入可逆接管官方影视入口，聚合搜索、豆瓣热门榜单四库与资源站海量分类四库（电影/剧集/动漫/综艺），m3u8/mp4 代理播放、多线路切换、去广告、播放记录与智能续播，内置管理页。",
       "homepage": "https://github.com/mediadev-box/movie-ext",
       "bug_report_url": "https://github.com/mediadev-box/movie-ext/issues",
       "icon_url": "https://raw.githubusercontent.com/mediadev-box/movie-ext/main/packaging/fpk/ICON.PNG",
@@ -169,8 +169,8 @@
           }
         },
         "1.4.148": {
-          "updated_at": "2026-12-09T15:05:48Z",
-          "changelog": "## v1.4.148\n\n- 移除打赏体系：删除 DONATE.md、收款码图片、管理页「支持项目」卡片与二维码接口\n- 关闭 ADULT 特性：proxy/features.py 中 ADULT=False，管理页 FEAT_ADULT=false\n- 文档与更新源收口：CHANGELOG 仅保留当前版本，moo.json 归档历史说明并指向本仓库，README 补充「项目来源」与免责声明\n- 维护者信息改为本仓库（manifest 的 maintainer / distributor / maintainer_url）",
+          "updated_at": "2026-12-09T15:06:18Z",
+          "changelog": "## v1.4.148\n\n- 移除打赏体系：删除 DONATE.md、收款码图片、管理页「支持项目」卡片与二维码接口\n- 关闭 ADULT 特性：`proxy/features.py` 中 `ADULT = False`，管理页 `FEAT_ADULT=false`\n- 文档与更新源收口：CHANGELOG 仅保留当前版本，moo.json 归档历史版本说明并指向本仓库，README 补充「项目来源」与免责声明\n\n安装包：`movie-ext-1.4.148.fpk`（fnOS 影视扩展，手动安装），校验值见同名 `.sha256` 文件。",
           "packages": {
             "all": {
               "download_url": "https://github.com/mediadev-box/movie-ext/releases/download/v1.4.148/movie-ext-1.4.148.fpk",
@@ -185,8 +185,8 @@
       "download_url": "https://github.com/mediadev-box/movie-ext/releases/download/v1.4.148/movie-ext-1.4.148.fpk",
       "sha256": "41ee294bc5819f648b67b7710901997f65281cbf9002ffb52594ffa117d8916a",
       "size": 23.27,
-      "updated_at": "2026-12-09T15:05:48Z",
-      "changelog": "## v1.4.148\n\n- 移除打赏体系：删除 DONATE.md、收款码图片、管理页「支持项目」卡片与二维码接口\n- 关闭 ADULT 特性：proxy/features.py 中 ADULT=False，管理页 FEAT_ADULT=false\n- 文档与更新源收口：CHANGELOG 仅保留当前版本，moo.json 归档历史说明并指向本仓库，README 补充「项目来源」与免责声明\n- 维护者信息改为本仓库（manifest 的 maintainer / distributor / maintainer_url）",
+      "updated_at": "2026-12-09T15:06:18Z",
+      "changelog": "## v1.4.148\n\n- 移除打赏体系：删除 DONATE.md、收款码图片、管理页「支持项目」卡片与二维码接口\n- 关闭 ADULT 特性：`proxy/features.py` 中 `ADULT = False`，管理页 `FEAT_ADULT=false`\n- 文档与更新源收口：CHANGELOG 仅保留当前版本，moo.json 归档历史版本说明并指向本仓库，README 补充「项目来源」与免责声明\n\n安装包：`movie-ext-1.4.148.fpk`（fnOS 影视扩展，手动安装），校验值见同名 `.sha256` 文件。",
       "readme_url": "README.md"
     }
   }
