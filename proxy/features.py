@@ -26,7 +26,7 @@ from __future__ import annotations
 # 完整构建：两个可选特性均开启。剥离器会把这一区块改写为 False。
 # 可选特性在公开构建中均关闭
 DDUO = False
-ADULT = True
+ADULT = False
 CATVOD = False
 DRPY = True
 GUARD = False
