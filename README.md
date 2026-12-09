@@ -6,7 +6,13 @@
 >
 > 📌 各版本更新内容见 [CHANGELOG.md](CHANGELOG.md)。
 
-> ⚠️ **免责声明**：本项目是开源免费的技术研究 / 个人媒体库工具，**本身不提供、不存储、不分发任何影视、图片或播放地址，也不内置资源数据库**；所有在线内容均来自互联网公开的第三方接口与公开榜单，版权归原权利人所有。本项目**不提供、不推荐、不解答任何资源站点的名称、地址或获取方法**，接口由使用者自行配置并自行核实合法性。仅供学习交流与个人合法观看自有 / 已授权内容，请勿商用或传播侵权内容；由此产生的法律责任由使用者自行承担。
+## 项目来源
+
+本项目并非从零开始，明确说明来历：
+
+- **主体**：由 [yujian0815/fnmedia-ext](https://github.com/yujian0815/fnmedia-ext) **魔改**而来，沿用其 Unix Socket 可逆接管、FPK 打包与飞牛影视接入的整体思路，再在此基础上改目录榜单库、海量分类库、线路聚合等能力。
+- **红果内核**：短剧（红果）相关内核来自 [sunnysky123/hongguo-web](https://github.com/sunnysky123/hongguo-web)。
+- 感谢以上两个项目的作者无私开源，没有它们就没有这个扩展。
 
 ## 适配版本
 
@@ -23,7 +29,7 @@
 
 ## 下载安装
 
-1. 打开 [Releases](https://github.com/yujian0815/fnmedia-ext/releases)，下载最新的 `movie-ext-<version>.fpk`。
+1. 打开 [Releases](https://github.com/mediadev-box/movie-ext/releases)，下载最新的 `movie-ext-<version>.fpk`。
 2. 在 fnOS **应用中心 → 手动安装 FPK** 中选择该文件。
 3. 选择应用安装所在存储卷，保持依赖应用 **影视 (trim.media)** 为运行状态。
 4. 安装完成后启用「飞牛影视在线扩展」，桌面/应用内会出现 **影视在线扩展管理**。
@@ -105,7 +111,7 @@ state/              titles.json / config.json（运行时生成）
 普通用户建议直接下载 Release 的 `.fpk`。开发者可从源码构建：
 
 ```bash
-git clone https://github.com/yujian0815/fnmedia-ext.git
+git clone https://github.com/mediadev-box/movie-ext.git
 cd movie-ext
 bash packaging/fpk/build.sh
 # 产物：dist/movie-ext-<version>.fpk
@@ -215,15 +221,6 @@ bash packaging/fpk/build.sh          # 产出 dist/movie-ext-<ver>.fpk
 - 已在 fnOS 应用中心完成全新安装 / 停用 / 启用验证；适配版本以本文顶部「适配版本」表为准。
   官方 trim.media 升级若改动签名常量或接口结构，需要相应更新本扩展；停用即可恢复官方服务。
 
-## ☕ 为爱发电 · 欢迎打赏
+## 免责声明
 
-本项目开源、免费、无广告，所有功能均利用业余时间开发与维护。如果它让你的飞牛影视
-更好用，欢迎扫码请作者喝杯咖啡——你的支持是持续适配新设备、维护源解析和修复问题的动力。
-
-<p align="center">
-  <img src="proxy/assets/alipay.jpg" alt="支付宝打赏收款码" width="220">
-</p>
-
-<p align="center">支付宝扫码，金额随意 ❤️ · 详见 <a href="DONATE.md">打赏说明</a></p>
-
-打赏完全自愿，不影响任何功能使用，也不对应任何功能承诺或技术支持 SLA。
+> ⚠️ 本项目是开源免费的技术研究 / 个人媒体库工具，**本身不提供、不存储、不分发任何影视、图片或播放地址，也不内置资源数据库**；所有在线内容均来自互联网公开的第三方接口与公开榜单，版权归原权利人所有。本项目**不提供、不推荐、不解答任何资源站点的名称、地址或获取方法**，接口由使用者自行配置并自行核实合法性。仅供学习交流与个人合法观看自有 / 已授权内容，请勿商用或传播侵权内容；由此产生的法律责任由使用者自行承担。
