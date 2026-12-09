@@ -129,19 +129,16 @@ class AdminUiFeatureTests(unittest.TestCase):
                       'el.disabled=true'):
             self.assertIn(token, html)
 
-    def test_donation_card_is_first_in_about_page(self):
-        # 关于页现由「捐赠卡 → 简介卡（含 aboutEdition 版本信息）→ TMDB 卡 →
-        # 免责声明」四段组成；历史上独立存在的 id="updCard" 更新卡已不在该页，
-        # 排序断言改用现行锚点，捐赠卡必须仍是第一张。
+    def test_about_page_section_order(self):
+        # 关于页现由「简介卡（含 aboutEdition 版本信息）→ TMDB 卡 → 免责声明」三段组成；
+        # 捐赠卡已移除（开源免费、不接受打赏），排序断言改用现行锚点。
         html = admin_ui.ADMIN_HTML
         about = html[html.index('id="page-about"'):html.index('id="moreNav"')]
-        self.assertEqual(about.count('id="donateCard"'), 1)
-        donate = about.index('id="donateCard"')
+        self.assertEqual(about.count('id="donateCard"'), 0)
         project = about.index('影视扩展 · 飞牛影视在线资源扩展')
         edition = about.index('id="aboutEdition"')
         metadata = about.index('id="tmdbCard"')
         disclaimer = about.index('免责声明与版权声明')
-        self.assertLess(donate, project)
         self.assertLess(project, edition)
         self.assertLess(edition, metadata)
         self.assertLess(metadata, disclaimer)

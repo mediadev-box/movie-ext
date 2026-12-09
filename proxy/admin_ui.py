@@ -2854,13 +2854,12 @@ html[data-theme="dark"] #page-hongguo .hgx-hero-mark{
   #page-data.active > .data-online-card{grid-column:1}
   #page-data.active > .data-cache-card{grid-column:2}
 
-  #page-about.active{grid-template-columns:minmax(0,1.5fr) minmax(380px,.95fr)}
+  #page-about.active{grid-template-columns:minmax(0,1fr)}
   #page-about.active > .page-eyebrow{grid-column:1/-1;grid-row:1}
   #page-about.active > .page-title{grid-column:1/-1;grid-row:2}
   #page-about.active > .page-desc{grid-column:1/-1;grid-row:3}
-  #page-about.active > .about-intro-card{grid-column:1;grid-row:4}
-  #page-about.active > .about-tmdb-card{grid-column:1;grid-row:5}
-  #page-about.active > .about-donate-card{grid-column:2;grid-row:4/span 2}
+  #page-about.active > .about-intro-card{grid-column:1/-1;grid-row:4}
+  #page-about.active > .about-tmdb-card{grid-column:1/-1;grid-row:5}
   #page-about.active > .card:last-child{grid-column:1/-1;grid-row:6}
 
   #page-importsub.active > .sub-import-card{grid-column:span 7}
@@ -2870,8 +2869,6 @@ html[data-theme="dark"] #page-hongguo .hgx-hero-mark{
 /* 卡片内部：让右栏窄卡也能排得下 */
 #page-data .data-cache-card .btn-row{display:grid;grid-template-columns:1fr;gap:8px;margin-top:14px !important}
 #page-data .data-cache-card .btn-row .danger{width:100%;justify-content:center;height:34px}
-#page-about .about-donate-card img{width:140px !important;height:160px !important}
-#page-about .about-donate-card [style*="height:260px"]{height:184px !important}
 #page-importsub #subText{height:150px !important;min-height:150px !important}
 #page-importsub .sub-import-card .card-sub{max-width:70ch}
 
@@ -3008,9 +3005,7 @@ html[data-theme="dark"] .switch-row input[type=checkbox]:checked{
   background:#141414 !important;
   border-color:var(--brand) !important}
 
-/* 关于：捐赠栏与条款 */
-#page-about .about-donate-card .card-title{justify-content:flex-start !important}
-#page-about .about-donate-card .card-sub{text-align:left}
+/* 关于：条款排版 */
 @media(min-width:1080px){
   #page-about > .card:last-child .stack{
     display:block !important;column-count:2;column-gap:40px}
@@ -3955,34 +3950,7 @@ tbody tr:hover{background:var(--subtle) !important}
     <section class="page" id="page-about">
       <div class="page-eyebrow">ABOUT / 关于</div>
       <h2 class="page-title">关于与更新</h2>
-      <p class="page-desc">版本、元数据来源与支持项目；本扩展开源免费，所有处理都在本机完成。</p>
-      <div class="card about-donate-card" id="donateCard" style="text-align:center">
-        <div class="card-title" style="justify-content:center">支持项目</div>
-        <p class="card-sub" style="max-width:560px;margin:0 auto 12px">
-          本扩展<b>开源、免费、无广告</b>，所有功能都利用业余时间开发维护。
-          如果它让你的飞牛影视更好用，你的一份打赏就是对作者最大的鼓励，
-          也会让后续适配新设备、维护资源解析更有动力
-        </p>
-        <div style="display:flex;flex-wrap:wrap;gap:20px;justify-content:center;align-items:flex-start">
-          <div style="display:inline-flex;flex-direction:column;align-items:center;gap:8px">
-            <div style="padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--panel);display:flex;align-items:center;justify-content:center;height:260px">
-              <img src="/v/ext/alipay-qr" alt="支付宝打赏码"
-                   style="width:200px;height:240px;object-fit:contain;display:block;border-radius:6px"
-                   onerror="this.style.display='none'"/>
-            </div>
-            <div class="muted sm" style="font-weight:600">支付宝扫码打赏</div>
-          </div>
-          <div style="display:inline-flex;flex-direction:column;align-items:center;gap:8px">
-            <div style="padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--panel);display:flex;align-items:center;justify-content:center;height:260px">
-              <img src="/v/ext/wechat-qr" alt="微信赞赏码"
-                   style="width:176px;height:240px;object-fit:contain;display:block;border-radius:6px"
-                   onerror="this.style.display='none'"/>
-            </div>
-            <div class="muted sm" style="font-weight:600">微信扫码赞赏</div>
-          </div>
-        </div>
-        <div class="muted sm" style="margin-top:8px">金额随意，感谢支持</div>
-      </div>
+      <p class="page-desc">版本、元数据来源与开源致谢；本扩展开源免费，所有处理都在本机完成。</p>
 
       <div class="card about-intro-card">
         <div class="card-title">影视扩展 · 飞牛影视在线资源扩展</div>
@@ -4160,7 +4128,7 @@ const ICON_PATHS={
 };
 function icon(name){return `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${ICON_PATHS[name]||ICON_PATHS.folder}</svg>`;}
 let CFG=null,KWS=[],STATUS=null,PRIO={};
-const FEAT_DDUO=false,FEAT_ADULT=true;
+const FEAT_DDUO=false,FEAT_ADULT=false;
 
 function toast(m,kind){const t=$("toast");t.textContent=m;t.className="show "+(kind==="fail"?"fail":"ok");
   clearTimeout(window._tt);window._tt=setTimeout(()=>t.className="",2200);}
