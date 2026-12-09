@@ -1,17 +1,6 @@
----
-AIGC:
-    Label: "1"
-    ContentProducer: 001191440300708461136T1XGW3
-    ProduceID: 07b910fb4922b401421831ff06eee70c_7208da24ec2d11f1961f525400f8a581
-    ReservedCode1: hmohNH1EVG/NtYtc7vd314B5MaiZESUevAJpdNs0yJTPFAsA7/FHt8mvF+SSr+RMZLkQbEtovxMlTZ7eq2PrnnXVVbxcDRC9ppowC3DLq00cqcBxF3NMn6q959peVYTMOzDDdDS2PDRaZ/UgDoJ53fx6ZnSE/j2/a5wEwX6YTj3DF8y4aDudbcI8NoQ=
-    ContentPropagator: 001191440300708461136T1XGW3
-    PropagateID: 07b910fb4922b401421831ff06eee70c_7208da24ec2d11f1961f525400f8a581
-    ReservedCode2: hmohNH1EVG/NtYtc7vd314B5MaiZESUevAJpdNs0yJTPFAsA7/FHt8mvF+SSr+RMZLkQbEtovxMlTZ7eq2PrnnXVVbxcDRC9ppowC3DLq00cqcBxF3NMn6q959peVYTMOzDDdDS2PDRaZ/UgDoJ53fx6ZnSE/j2/a5wEwX6YTj3DF8y4aDudbcI8NoQ=
----
-
 # 更新日志
 
-本文件记录 fnmedia-ext（飞牛影视在线扩展）每个公开版本的更新内容，最新版本在最前。
+本文件记录 movie-ext（飞牛影视在线扩展）的更新内容；由于仓库公开发布，历史版本记录不再逐条列出。
 
 ## v1.4.147
 
