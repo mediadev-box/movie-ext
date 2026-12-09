@@ -61,14 +61,14 @@ jobs:
           TAG="${{ steps.tag.outputs.tag }}"
           VER="${TAG#v}"
           # 统一正式版裸名资产（Moo 与新旧客户端自更新下载一致）
-          ASSET="fnmedia-ext-${VER}.fpk"
+          ASSET="movie-ext-${VER}.fpk"
           echo "同步 $TAG -> 资产 $ASSET"
           gh release view "$TAG" --repo "$GITHUB_REPOSITORY" \
             --json assets --jq '.assets[].name' | grep -Fx "$ASSET"
           python3 tools/gen-moo-json.py \
             --repo "$GITHUB_REPOSITORY" --tag "$TAG" \
             --asset "$ASSET" --out moo.json
-          python3 -c "import json;d=json.load(open('moo.json'));assert d['apps']['fnmedia-ext']['version']=='$VER';print('moo.json OK', d['apps']['fnmedia-ext']['version'])"
+          python3 -c "import json;d=json.load(open('moo.json'));assert d['apps']['movie-ext']['version']=='$VER';print('moo.json OK', d['apps']['movie-ext']['version'])"
 
       - name: Commit & push
         run: |

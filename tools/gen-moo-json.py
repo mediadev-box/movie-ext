@@ -12,7 +12,7 @@
 - 幂等：读取已有 moo.json 合并进 releases（保留历史版本），只更新/新增当前版本。
 
 用法：
-  python3 tools/gen-moo-json.py --repo yujian0815/fnmedia-ext --tag v0.2.68 \
+  python3 tools/gen-moo-json.py --repo mediadev-box/movie-ext --tag v1.4.148 \
       [--asset movie-ext-0.2.68.fpk] [--out moo.json]
 需要 gh 已登录（读 release 资产 digest/size/notes）。
 """
@@ -28,7 +28,7 @@ DESC = ("飞牛影视第三方在线资源扩展：零侵入可逆接管官方�
         "豆瓣热门榜单四库与资源站海量分类四库（电影/剧集/动漫/综艺），"
         "m3u8/mp4 代理播放、多线路切换、去广告、播放记录与智能续播，内置管理页。")
 CATEGORIES = ["影音娱乐"]
-HOMEPAGE = "https://github.com/yujian0815/fnmedia-ext"
+HOMEPAGE = "https://github.com/mediadev-box/movie-ext"
 ICON_PATH = "packaging/fpk/ICON.PNG"          # 公开仓库内图标（raw 直链）
 MIN_FNOS = "1.2.0"                           # 与 manifest os_min_version 对齐
 RAW_BASE = "https://raw.githubusercontent.com/{repo}/main/"
@@ -46,7 +46,7 @@ def asset_key(name: str) -> str:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--repo", default="yujian0815/fnmedia-ext")
+    ap.add_argument("--repo", default="mediadev-box/movie-ext")
     ap.add_argument("--tag", required=True, help="发布 tag，如 v0.2.68")
     ap.add_argument("--asset", default="",
                     help="统一正式包资产名；默认 movie-ext-<ver>.fpk（裸名）")
@@ -83,11 +83,11 @@ def main() -> int:
             data = {}
     data.setdefault("schema_version", "moo")
     data["source_info"] = {
-        "name": "fnmedia-ext 官方源",
-        "author": "yujian0815",
-        "distributor": "yujian0815",
+        "name": "movie-ext 官方源",
+        "author": "mediadev-box",
+        "distributor": "mediadev-box",
         "homepage": HOMEPAGE,
-        "description": "飞牛影视在线扩展官方发布源",
+        "description": "影视扩展官方发布源",
     }
     apps = data.setdefault("apps", {})
     app = apps.setdefault(APPNAME, {})
@@ -103,8 +103,8 @@ def main() -> int:
         "homepage": HOMEPAGE,
         "bug_report_url": f"{HOMEPAGE}/issues",
         "icon_url": RAW_BASE.format(repo=args.repo) + ICON_PATH,
-        "maintainer": "yujian0815",
-        "author": "yujian0815",
+        "maintainer": "mediadev-box",
+        "author": "mediadev-box",
     })
 
     releases = app.setdefault("releases", {})

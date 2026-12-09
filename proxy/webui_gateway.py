@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """飞牛桌面应用网关：/app/movie-ext → movie-ext FastAPI Unix socket。
 
-App Center 桌面入口使用同源 HTTPS 路径 `/app/fnmedia-ext/`，并按
-ui/config 中的 gatewaySocket 连接应用根目录下的 fnmedia-ext.sock。
+App Center 桌面入口使用同源 HTTPS 路径 `/app/movie-ext/`，并按
+ui/config 中的 gatewaySocket 连接应用根目录下的 movie-ext.sock。
 本进程负责：
 1. 接受网关注入的 HTTP 请求；
-2. 去掉 `/app/fnmedia-ext` 前缀；
+2. 去掉 `/app/movie-ext` 前缀；
 3. 原样转发到主代理的 Unix socket（默认 /var/run/trim_media.sock）。
 
 媒体播放仍走 nginx 的 /v/media 主 socket；该网关仅服务桌面管理窗口。
