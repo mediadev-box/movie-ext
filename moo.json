@@ -169,13 +169,13 @@
           }
         },
         "1.4.148": {
-          "updated_at": "2026-12-09T14:59:05Z",
+          "updated_at": "2026-12-09T15:01:05Z",
           "changelog": "## v1.4.148\n\n- 移除打赏体系：删除 DONATE.md、收款码图片、管理页「支持项目」卡片与二维码接口\n- 关闭 ADULT 特性：proxy/features.py 中 ADULT=False，管理页 FEAT_ADULT=false\n- 文档与更新源收口：CHANGELOG 仅保留当前版本，moo.json 归档历史说明并指向本仓库，README 补充「项目来源」与免责声明\n- 维护者信息改为本仓库（manifest 的 maintainer / distributor / maintainer_url）",
           "packages": {
             "all": {
               "download_url": "https://github.com/mediadev-box/movie-ext/releases/download/v1.4.148/movie-ext-1.4.148.fpk",
-              "sha256": "9392ff2c7b670f9785383f13930ca7e9326f52d14c9dd5b0c41931e9b9cb303c",
-              "size": 24405136,
+              "sha256": "2276f476b93a54da0795558417c917295da7a298460961ad85ab3623c9877c36",
+              "size": 24401673,
               "size_mb": 23.27
             }
           }
@@ -183,9 +183,9 @@
       },
       "version": "1.4.148",
       "download_url": "https://github.com/mediadev-box/movie-ext/releases/download/v1.4.148/movie-ext-1.4.148.fpk",
-      "sha256": "9392ff2c7b670f9785383f13930ca7e9326f52d14c9dd5b0c41931e9b9cb303c",
+      "sha256": "2276f476b93a54da0795558417c917295da7a298460961ad85ab3623c9877c36",
       "size": 23.27,
-      "updated_at": "2026-12-09T14:59:05Z",
+      "updated_at": "2026-12-09T15:01:05Z",
       "changelog": "## v1.4.148\n\n- 移除打赏体系：删除 DONATE.md、收款码图片、管理页「支持项目」卡片与二维码接口\n- 关闭 ADULT 特性：proxy/features.py 中 ADULT=False，管理页 FEAT_ADULT=false\n- 文档与更新源收口：CHANGELOG 仅保留当前版本，moo.json 归档历史说明并指向本仓库，README 补充「项目来源」与免责声明\n- 维护者信息改为本仓库（manifest 的 maintainer / distributor / maintainer_url）",
       "readme_url": "README.md"
     }
